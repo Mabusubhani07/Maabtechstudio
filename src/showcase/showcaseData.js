@@ -343,6 +343,23 @@ export const PREVIOUS_WORKS = [
     summary:
       'Scenic travel and fleet booking experience for Amma Yatra Car Travels in Meerpet, Hyderabad—featuring curated road trips and holiday packages across Araku, Ooty, Munnar, Goa, and Manali.',
   },
+  {
+    id: 'chiguru-dental-care',
+    section: 'work',
+    number: '13',
+    slug: 'chiguru-dental-care',
+    path: '/samples/chiguru-dental-care',
+    standaloneUrl: 'https://chiguru-dental-care.vercel.app',
+    title: 'SRI VENKATARAMANA DENTAL CLINIC',
+    subtitle: 'Family Dentistry, Implants & Gentle Care — Kandulapalem, AP',
+    category: 'Healthcare & Dental Clinic',
+    accent: '#2DD4BF',
+    glow: 'rgba(45, 212, 191, 0.38)',
+    image: 'https://chiguru-dental-care.vercel.app/assets/aistudio/WhatsApp_Image_2026-12-28_at_19.41.54_29a0e044.jpeg',
+    vfxTags: ['Family Dentistry', 'Root Canal & Implants', 'Orthodontics & Gentle Care', 'Kandulapalem, AP'],
+    summary:
+      'Warm, patient-first healthcare website for Sri Venkataramana Dental Clinic in Kandulapalem, Andhra Pradesh—covering family dentistry, check-ups, root canal treatment, dental implants, and orthodontics.',
+  },
 ]
 
 export const SHOWCASE_SITES = [...DESIGN_SAMPLES, ...PREVIOUS_WORKS]
