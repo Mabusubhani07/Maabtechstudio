@@ -241,6 +241,40 @@ export const PREVIOUS_WORKS = [
     summary:
       'Refined grooming and salon brand experience for SHIVA HAIRSTYLE—pairing moody editorial barber photography with precision service menus and appointment booking.',
   },
+  {
+    id: 'inset-homes',
+    section: 'work',
+    number: '07',
+    slug: 'inset-homes',
+    path: '/samples/inset-homes',
+    standaloneUrl: 'https://inset-homes.vercel.app',
+    title: 'INSET HOMES',
+    subtitle: 'The Screen House — First-Person 3D Residential Walkthrough',
+    category: '3D Architecture & Home Planner',
+    accent: '#C99662',
+    glow: 'rgba(201, 150, 98, 0.4)',
+    image: 'https://inset-homes.vercel.app/house/01-entrance.jpg',
+    vfxTags: ['3D Home Walkthrough', 'Interactive Floor Plan', 'Parametric Indian House Planner', 'The Screen House'],
+    summary:
+      'Cinematic first-person 3D residential walkthrough, interactive architectural floor plan, and parametric Indian house planner built for INSET HOMES.',
+  },
+  {
+    id: 'hook-with-jk-crochets',
+    section: 'work',
+    number: '08',
+    slug: 'hook-with-jk-crochets',
+    path: '/samples/hook-with-jk-crochets',
+    standaloneUrl: 'https://hook-with-jk-crochets.vercel.app',
+    title: 'HOOK WITH JK CROCHETS',
+    subtitle: 'Hand-Crocheted Cotton Bouquets — Tirumala Hills, Manikonda',
+    category: 'Handmade Craft Storefront',
+    accent: '#E88B9C',
+    glow: 'rgba(232, 139, 156, 0.42)',
+    image: '/samples/assets/clients/jk-crochets.jpg',
+    vfxTags: ['Artisan Cotton Bouquets', 'Everlasting Floral Gifts', 'Custom Bouquet Orders', 'Manikonda · Hyderabad'],
+    summary:
+      'Charming handmade boutique storefront for Hook with JK Crochets in Tirumala Hills, Manikonda—showcasing hand-crocheted cotton flower bouquets made to be kept forever.',
+  },
 ]
 
 export const SHOWCASE_SITES = [...DESIGN_SAMPLES, ...PREVIOUS_WORKS]
