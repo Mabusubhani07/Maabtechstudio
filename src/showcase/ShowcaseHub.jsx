@@ -44,13 +44,23 @@ export default function ShowcaseHub({ onNavigatePath }) {
               key={site.id}
               className="mxv-card"
               style={{ '--mxv-accent': site.accent, '--mxv-glow': site.glow }}
-              onClick={() => onNavigatePath(site.path)}
+              onClick={() => {
+                if (site.externalOnly) {
+                  window.open(site.standaloneUrl, '_blank', 'noopener,noreferrer')
+                } else {
+                  onNavigatePath(site.path)
+                }
+              }}
               role="button"
               tabIndex={0}
               onKeyDown={(e) => {
                 if (e.key === 'Enter' || e.key === ' ') {
                   e.preventDefault()
-                  onNavigatePath(site.path)
+                  if (site.externalOnly) {
+                    window.open(site.standaloneUrl, '_blank', 'noopener,noreferrer')
+                  } else {
+                    onNavigatePath(site.path)
+                  }
                 }
               }}
             >

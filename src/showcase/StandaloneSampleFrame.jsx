@@ -1,22 +1,121 @@
-import { ArrowLeft, ExternalLink } from 'lucide-react'
+import { ArrowLeft, ArrowUpRight, ExternalLink } from 'lucide-react'
 import { SHOWCASE_SITES } from './showcaseData'
 
 export default function StandaloneSampleFrame({ sample, onNavigatePath }) {
   return (
     <div style={{ position: 'fixed', inset: 0, background: '#050609', overflow: 'hidden' }}>
-      <iframe
-        src={sample.standaloneUrl}
-        title={`${sample.title} — Interactive Website Sample`}
-        style={{
-          width: '100%',
-          height: '100%',
-          border: 'none',
-          display: 'block',
-        }}
-        allow="autoplay; fullscreen"
-      />
+      {sample.externalOnly ? (
+        <div
+          style={{
+            position: 'relative',
+            width: '100%',
+            height: '100%',
+            display: 'grid',
+            placeItems: 'center',
+            padding: '2rem',
+            background: '#08090d',
+          }}
+        >
+          <img
+            src={sample.image}
+            alt={sample.title}
+            style={{
+              position: 'absolute',
+              inset: 0,
+              width: '100%',
+              height: '100%',
+              objectFit: 'cover',
+              opacity: 0.34,
+              filter: 'blur(4px)',
+            }}
+          />
+          <div
+            style={{
+              position: 'relative',
+              zIndex: 2,
+              maxWidth: '520px',
+              width: '100%',
+              padding: '2.25rem',
+              borderRadius: '22px',
+              background: 'rgba(12, 14, 20, 0.86)',
+              backdropFilter: 'blur(16px)',
+              border: '1px solid rgba(255, 255, 255, 0.16)',
+              color: '#fff',
+              textAlign: 'center',
+              boxShadow: '0 28px 70px rgba(0, 0, 0, 0.55)',
+            }}
+          >
+            <div
+              style={{
+                fontSize: '0.72rem',
+                letterSpacing: '0.24em',
+                textTransform: 'uppercase',
+                color: sample.accent || '#f5c663',
+                fontWeight: 700,
+                marginBottom: '0.75rem',
+              }}
+            >
+              SAMPLE {sample.number} · {sample.category}
+            </div>
+            <h1
+              style={{
+                fontFamily: 'var(--font-serif)',
+                fontSize: 'clamp(1.8rem, 3.5vw, 2.5rem)',
+                fontWeight: 500,
+                marginBottom: '0.75rem',
+              }}
+            >
+              {sample.title}
+            </h1>
+            <p
+              style={{
+                fontSize: '0.92rem',
+                lineHeight: 1.65,
+                color: 'rgba(255, 255, 255, 0.78)',
+                marginBottom: '1.6rem',
+              }}
+            >
+              {sample.summary}
+            </p>
+            <a
+              href={sample.standaloneUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '0.5rem',
+                padding: '0.9rem 1.8rem',
+                borderRadius: '999px',
+                background: sample.accent || '#f5c663',
+                color: '#0b0907',
+                fontWeight: 700,
+                fontSize: '0.88rem',
+                letterSpacing: '0.06em',
+                textTransform: 'uppercase',
+              }}
+            >
+              <span>Open Live Website</span>
+              <ArrowUpRight size={16} aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+      ) : (
+        <iframe
+          src={sample.standaloneUrl}
+          title={`${sample.title} — Interactive Website Sample`}
+          style={{
+            width: '100%',
+            height: '100%',
+            border: 'none',
+            display: 'block',
+          }}
+          allow="autoplay; fullscreen"
+        />
+      )}
 
-      {/* Compact unobtrusive sample return bar pinned top-center/bottom-left */}
+      {/* Compact scrollable sample switcher bar */}
       <div
         style={{
           position: 'fixed',
@@ -24,12 +123,14 @@ export default function StandaloneSampleFrame({ sample, onNavigatePath }) {
           left: '50%',
           transform: 'translateX(-50%)',
           zIndex: 9999,
+          maxWidth: 'calc(100vw - 24px)',
+          overflowX: 'auto',
           display: 'flex',
           alignItems: 'center',
-          gap: '0.4rem',
+          gap: '0.35rem',
           padding: '0.32rem 0.55rem',
           borderRadius: 999,
-          background: 'rgba(10, 12, 18, 0.78)',
+          background: 'rgba(10, 12, 18, 0.82)',
           backdropFilter: 'blur(14px)',
           border: '1px solid rgba(255, 255, 255, 0.16)',
           boxShadow: '0 10px 30px rgba(0, 0, 0, 0.4)',
@@ -40,6 +141,7 @@ export default function StandaloneSampleFrame({ sample, onNavigatePath }) {
           type="button"
           onClick={() => onNavigatePath('/samples')}
           style={{
+            flex: '0 0 auto',
             display: 'inline-flex',
             alignItems: 'center',
             gap: '0.35rem',
@@ -66,7 +168,8 @@ export default function StandaloneSampleFrame({ sample, onNavigatePath }) {
             onClick={() => onNavigatePath(s.path)}
             title={`${s.number} · ${s.title}`}
             style={{
-              padding: '0.26rem 0.55rem',
+              flex: '0 0 auto',
+              padding: '0.26rem 0.52rem',
               borderRadius: 999,
               border: 'none',
               background: s.slug === sample.slug ? '#f5c663' : 'transparent',
@@ -84,8 +187,9 @@ export default function StandaloneSampleFrame({ sample, onNavigatePath }) {
           href={sample.standaloneUrl}
           target="_blank"
           rel="noopener noreferrer"
-          title="Open standalone HTML in new tab"
+          title="Open live website in new tab"
           style={{
+            flex: '0 0 auto',
             display: 'inline-flex',
             alignItems: 'center',
             padding: '0.28rem 0.45rem',
