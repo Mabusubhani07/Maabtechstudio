@@ -1,7 +1,64 @@
 import { ArrowLeft, ArrowUpRight } from 'lucide-react'
-import { SHOWCASE_SITES } from './showcaseData'
+import { DESIGN_SAMPLES, PREVIOUS_WORKS } from './showcaseData'
+
+function ShowcaseCard({ site, badgePrefix, onNavigatePath }) {
+  const handleOpen = () => {
+    if (site.externalOnly) {
+      window.open(site.standaloneUrl, '_blank', 'noopener,noreferrer')
+    } else {
+      onNavigatePath(site.path)
+    }
+  }
+
+  return (
+    <article
+      className="mxv-card"
+      style={{ '--mxv-accent': site.accent, '--mxv-glow': site.glow }}
+      onClick={handleOpen}
+      role="button"
+      tabIndex={0}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault()
+          handleOpen()
+        }
+      }}
+    >
+      <div className="mxv-card__stage">
+        <img src={site.image} alt={site.title} loading="lazy" />
+        <div className="mxv-card__flare" />
+        <span className="mxv-card__badge">
+          {badgePrefix} {site.number} · {site.category}
+        </span>
+        <div className="mxv-card__play-hint">
+          <div className="mxv-card__play-orb">
+            <ArrowUpRight size={22} aria-hidden="true" />
+          </div>
+        </div>
+      </div>
+
+      <div className="mxv-card__body">
+        <div className="mxv-card__top">
+          <h3 className="mxv-card__title">{site.title}</h3>
+          <span className="mxv-card__cat">Visit Website →</span>
+        </div>
+        <p className="mxv-card__desc">{site.summary}</p>
+        <div className="mxv-card__tags">
+          {site.vfxTags.map((tag) => (
+            <span key={tag}>{tag}</span>
+          ))}
+        </div>
+      </div>
+    </article>
+  )
+}
 
 export default function ShowcaseHub({ onNavigatePath }) {
+  const scrollToSection = (id) => {
+    const el = document.getElementById(id)
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
+
   return (
     <div className="mxv-root mxv-hub">
       <header className="mxv-hud">
@@ -19,10 +76,17 @@ export default function ShowcaseHub({ onNavigatePath }) {
         <div className="mxv-hud__group">
           <button
             type="button"
-            className="mxv-pill mxv-pill--gold"
-            onClick={() => onNavigatePath('/samples/folio')}
+            className="mxv-pill"
+            onClick={() => scrollToSection('samples-section')}
           >
-            <span>Explore Work</span>
+            <span>Samples</span>
+          </button>
+          <button
+            type="button"
+            className="mxv-pill mxv-pill--gold"
+            onClick={() => scrollToSection('previous-works-section')}
+          >
+            <span>Previous Works</span>
             <ArrowUpRight size={13} aria-hidden="true" />
           </button>
         </div>
@@ -34,64 +98,65 @@ export default function ShowcaseHub({ onNavigatePath }) {
             A Few Samples of How We Design.
           </h1>
           <p className="mxv-hub__sub">
-            A glimpse into how Maab Tech Studio crafts creative web work.
+            A glimpse into how Maab Tech Studio crafts creative web work — alongside live websites delivered for real businesses.
           </p>
         </div>
 
-        <div className="mxv-hub__grid">
-          {SHOWCASE_SITES.map((site) => (
-            <article
-              key={site.id}
-              className="mxv-card"
-              style={{ '--mxv-accent': site.accent, '--mxv-glow': site.glow }}
-              onClick={() => {
-                if (site.externalOnly) {
-                  window.open(site.standaloneUrl, '_blank', 'noopener,noreferrer')
-                } else {
-                  onNavigatePath(site.path)
-                }
-              }}
-              role="button"
-              tabIndex={0}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  e.preventDefault()
-                  if (site.externalOnly) {
-                    window.open(site.standaloneUrl, '_blank', 'noopener,noreferrer')
-                  } else {
-                    onNavigatePath(site.path)
-                  }
-                }
-              }}
-            >
-              <div className="mxv-card__stage">
-                <img src={site.image} alt={site.title} loading="lazy" />
-                <div className="mxv-card__flare" />
-                <span className="mxv-card__badge">
-                  SAMPLE {site.number} · {site.category}
-                </span>
-                <div className="mxv-card__play-hint">
-                  <div className="mxv-card__play-orb">
-                    <ArrowUpRight size={22} aria-hidden="true" />
-                  </div>
-                </div>
-              </div>
+        {/* Section 1: Creative Samples */}
+        <section id="samples-section" className="mxv-section-block" aria-labelledby="samples-heading">
+          <div className="mxv-section-head">
+            <div>
+              <span className="mxv-section-kicker">01 · Studio Craft</span>
+              <h2 id="samples-heading" className="mxv-section-title">
+                Samples
+              </h2>
+            </div>
+            <p className="mxv-section-desc">
+              Interactive concepts, 3D storefronts, and scroll-driven experiences showcasing our design craft.
+            </p>
+          </div>
 
-              <div className="mxv-card__body">
-                <div className="mxv-card__top">
-                  <h2 className="mxv-card__title">{site.title}</h2>
-                  <span className="mxv-card__cat">Visit Website →</span>
-                </div>
-                <p className="mxv-card__desc">{site.summary}</p>
-                <div className="mxv-card__tags">
-                  {site.vfxTags.map((tag) => (
-                    <span key={tag}>{tag}</span>
-                  ))}
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
+          <div className="mxv-hub__grid">
+            {DESIGN_SAMPLES.map((site) => (
+              <ShowcaseCard
+                key={site.id}
+                site={site}
+                badgePrefix="SAMPLE"
+                onNavigatePath={onNavigatePath}
+              />
+            ))}
+          </div>
+        </section>
+
+        {/* Section 2: Previous Works */}
+        <section
+          id="previous-works-section"
+          className="mxv-section-block mxv-section-block--works"
+          aria-labelledby="previous-works-heading"
+        >
+          <div className="mxv-section-head">
+            <div>
+              <span className="mxv-section-kicker">02 · Live Client Deliveries</span>
+              <h2 id="previous-works-heading" className="mxv-section-title">
+                Previous Works
+              </h2>
+            </div>
+            <p className="mxv-section-desc">
+              Production websites built and launched for local brands, studios, academies, and businesses across India.
+            </p>
+          </div>
+
+          <div className="mxv-hub__grid">
+            {PREVIOUS_WORKS.map((site) => (
+              <ShowcaseCard
+                key={site.id}
+                site={site}
+                badgePrefix="WORK"
+                onNavigatePath={onNavigatePath}
+              />
+            ))}
+          </div>
+        </section>
       </div>
     </div>
   )

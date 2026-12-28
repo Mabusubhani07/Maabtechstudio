@@ -1,6 +1,7 @@
-export const SHOWCASE_SITES = [
+export const DESIGN_SAMPLES = [
   {
     id: 'folio',
+    section: 'sample',
     number: '01',
     slug: 'folio',
     path: '/samples/folio',
@@ -17,6 +18,7 @@ export const SHOWCASE_SITES = [
   },
   {
     id: 'depot',
+    section: 'sample',
     number: '02',
     slug: 'depot',
     path: '/samples/depot',
@@ -33,6 +35,7 @@ export const SHOWCASE_SITES = [
   },
   {
     id: 'veloce',
+    section: 'sample',
     number: '03',
     slug: 'veloce',
     path: '/samples/veloce',
@@ -49,6 +52,7 @@ export const SHOWCASE_SITES = [
   },
   {
     id: 'agni',
+    section: 'sample',
     number: '04',
     slug: 'agni',
     path: '/samples/agni',
@@ -65,6 +69,7 @@ export const SHOWCASE_SITES = [
   },
   {
     id: 'vikram',
+    section: 'sample',
     number: '05',
     slug: 'vikram',
     path: '/samples/vikram',
@@ -81,6 +86,7 @@ export const SHOWCASE_SITES = [
   },
   {
     id: 'malabar',
+    section: 'sample',
     number: '06',
     slug: 'malabar',
     path: '/samples/malabar',
@@ -97,6 +103,7 @@ export const SHOWCASE_SITES = [
   },
   {
     id: 'momopal',
+    section: 'sample',
     number: '07',
     slug: 'momopal',
     path: '/samples/momopal',
@@ -113,6 +120,7 @@ export const SHOWCASE_SITES = [
   },
   {
     id: 'nilaya',
+    section: 'sample',
     number: '08',
     slug: 'nilaya',
     path: '/samples/nilaya',
@@ -127,9 +135,13 @@ export const SHOWCASE_SITES = [
     summary:
       'One seamless, endless WebGL 2 infinite dive through 33 nested golden-hour frames—gliding from a South Mumbai rooftop pool room-by-room through the penthouse, across the Sahyadri hills into an Alibaug Aangan courtyard villa, and out to a Konkan water pavilion.',
   },
+]
+
+export const PREVIOUS_WORKS = [
   {
     id: 'srinivasan-bike-rental',
-    number: '09',
+    section: 'work',
+    number: '01',
     slug: 'srinivasan-bike-rental',
     path: '/samples/srinivasan-bike-rental',
     standaloneUrl: 'https://srinivasan-bike-rental.vercel.app',
@@ -145,7 +157,8 @@ export const SHOWCASE_SITES = [
   },
   {
     id: 'sri-lakshmi-street-kitchen',
-    number: '10',
+    section: 'work',
+    number: '02',
     slug: 'sri-lakshmi-street-kitchen',
     path: '/samples/sri-lakshmi-street-kitchen',
     standaloneUrl: 'https://sri-lakshmi-street-kitchen-racherla.vercel.app',
@@ -161,7 +174,8 @@ export const SHOWCASE_SITES = [
   },
   {
     id: 'satya-digitals',
-    number: '11',
+    section: 'work',
+    number: '03',
     slug: 'satya-digitals',
     path: '/samples/satya-digitals',
     standaloneUrl: 'https://satya-digitals.vercel.app',
@@ -177,7 +191,8 @@ export const SHOWCASE_SITES = [
   },
   {
     id: 'sri-rama-rice-mill',
-    number: '12',
+    section: 'work',
+    number: '04',
     slug: 'sri-rama-rice-mill',
     path: '/samples/sri-rama-rice-mill',
     standaloneUrl: 'https://sri-rama-rice-mill-nandyal.vercel.app',
@@ -193,7 +208,8 @@ export const SHOWCASE_SITES = [
   },
   {
     id: 'cp-coaching',
-    number: '13',
+    section: 'work',
+    number: '05',
     slug: 'cp-coaching',
     path: '/samples/cp-coaching',
     standaloneUrl: 'https://cpcoaching.vercel.app',
@@ -209,7 +225,8 @@ export const SHOWCASE_SITES = [
   },
   {
     id: 'shiva-hairstyle',
-    number: '14',
+    section: 'work',
+    number: '06',
     slug: 'shiva-hairstyle',
     path: '/samples/shiva-hairstyle',
     standaloneUrl: 'https://shiva-hairstyle.vercel.app',
@@ -225,6 +242,8 @@ export const SHOWCASE_SITES = [
       'Refined grooming and salon brand experience for SHIVA HAIRSTYLE—pairing moody editorial barber photography with precision service menus and appointment booking.',
   },
 ]
+
+export const SHOWCASE_SITES = [...DESIGN_SAMPLES, ...PREVIOUS_WORKS]
 
 export const SHOWCASE_BY_SLUG = Object.fromEntries(
   SHOWCASE_SITES.map((s) => [s.slug, s])

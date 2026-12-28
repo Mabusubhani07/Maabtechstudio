@@ -1,5 +1,5 @@
 import { ArrowLeft, ArrowUpRight, ExternalLink } from 'lucide-react'
-import { SHOWCASE_SITES } from './showcaseData'
+import { DESIGN_SAMPLES, PREVIOUS_WORKS } from './showcaseData'
 
 export default function StandaloneSampleFrame({ sample, onNavigatePath }) {
   return (
@@ -55,7 +55,7 @@ export default function StandaloneSampleFrame({ sample, onNavigatePath }) {
                 marginBottom: '0.75rem',
               }}
             >
-              SAMPLE {sample.number} · {sample.category}
+              {sample.section === 'work' ? 'WORK' : 'SAMPLE'} {sample.number} · {sample.category}
             </div>
             <h1
               style={{
@@ -161,12 +161,12 @@ export default function StandaloneSampleFrame({ sample, onNavigatePath }) {
           <span>Samples</span>
         </button>
 
-        {SHOWCASE_SITES.map((s) => (
+        {DESIGN_SAMPLES.map((s) => (
           <button
             key={s.slug}
             type="button"
             onClick={() => onNavigatePath(s.path)}
-            title={`${s.number} · ${s.title}`}
+            title={`Sample ${s.number} · ${s.title}`}
             style={{
               flex: '0 0 auto',
               padding: '0.26rem 0.52rem',
@@ -180,6 +180,39 @@ export default function StandaloneSampleFrame({ sample, onNavigatePath }) {
             }}
           >
             {s.number}
+          </button>
+        ))}
+
+        <span
+          aria-hidden="true"
+          style={{
+            flex: '0 0 auto',
+            width: 1,
+            height: 14,
+            background: 'rgba(255,255,255,0.22)',
+            margin: '0 0.15rem',
+          }}
+        />
+
+        {PREVIOUS_WORKS.map((s) => (
+          <button
+            key={s.slug}
+            type="button"
+            onClick={() => onNavigatePath(s.path)}
+            title={`Previous Work ${s.number} · ${s.title}`}
+            style={{
+              flex: '0 0 auto',
+              padding: '0.26rem 0.52rem',
+              borderRadius: 999,
+              border: 'none',
+              background: s.slug === sample.slug ? '#f5c663' : 'transparent',
+              color: s.slug === sample.slug ? '#0b0907' : 'rgba(255,255,255,0.75)',
+              fontSize: '0.7rem',
+              fontWeight: 700,
+              cursor: 'pointer',
+            }}
+          >
+            W{s.number}
           </button>
         ))}
 

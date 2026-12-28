@@ -159,6 +159,53 @@
   gap: 1.75rem;
 }
 
+.mxv-section-block {
+  scroll-margin-top: 5.5rem;
+}
+
+.mxv-section-block--works {
+  margin-top: 5.5rem;
+  padding-top: 4.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.mxv-section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.mxv-section-kicker {
+  display: block;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #f5c869;
+  margin-bottom: 0.45rem;
+}
+
+.mxv-section-title {
+  margin: 0;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.9rem, 3.4vw, 2.85rem);
+  font-weight: 500;
+  line-height: 1.08;
+  color: #f8f5ef;
+}
+
+.mxv-section-desc {
+  margin: 0;
+  max-width: 46ch;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: rgba(226, 232, 240, 0.68);
+}
+
 @media (max-width: 900px) {
   .mxv-hub__grid {
     grid-template-columns: 1fr;
