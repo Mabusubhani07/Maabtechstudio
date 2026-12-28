@@ -52,14 +52,12 @@ export default function CinematicIntro({ onRevealStart, onComplete }) {
     const board = root.querySelector('.cine-board')
     const leftDoor = root.querySelector('.cine-door--left')
     const rightDoor = root.querySelector('.cine-door--right')
-    const regs = root.querySelectorAll('.cine-reg')
 
     const exitTl = gsap.timeline({
       onComplete: () => onComplete?.(),
     })
 
     exitTl
-      .to(regs, { opacity: 0, duration: 0.3, ease: 'power2.out' }, 0)
       .to(
         board,
         {
@@ -85,8 +83,6 @@ export default function CinematicIntro({ onRevealStart, onComplete }) {
     if (!root) return
 
     const ctx = gsap.context(() => {
-      const regs = root.querySelectorAll('.cine-reg')
-
       // Act I refs
       const act1 = root.querySelector('.cine-act--1')
       const vLines = act1.querySelectorAll('.cine-draft-v')
@@ -121,7 +117,6 @@ export default function CinematicIntro({ onRevealStart, onComplete }) {
       const boardMeta = act4.querySelectorAll('.cine-board__topmeta, .cine-board__foot')
 
       // Initial states
-      gsap.set(regs, { color: 'rgba(28, 24, 21, 0.32)', opacity: 0 })
       gsap.set(vLines, { scaleY: 0 })
       gsap.set(hLines, { scaleX: 0 })
       gsap.set([a1Tag, a1Note], { y: 18, opacity: 0 })
@@ -153,8 +148,7 @@ export default function CinematicIntro({ onRevealStart, onComplete }) {
       // =====================================================================
       // ACT I (0.0s -> 3.35s): Warm Khadi Paper & Drafting Grid
       // =====================================================================
-      tl.to(regs, { opacity: 1, duration: 0.5, ease: 'power2.out' }, 0.1)
-        .to(vLines, { scaleY: 1, duration: 0.85, stagger: 0.08, ease: 'power3.inOut' }, 0.05)
+      tl.to(vLines, { scaleY: 1, duration: 0.85, stagger: 0.08, ease: 'power3.inOut' }, 0.05)
         .to(hLines, { scaleX: 1, duration: 0.85, stagger: 0.08, ease: 'power3.inOut' }, 0.12)
         .to(a1Tag, { y: 0, opacity: 1, duration: 0.58, ease: 'power3.out' }, 0.35)
         .to(a1Lines, { yPercent: 0, duration: 0.88, stagger: 0.16, ease: 'power4.out' }, 0.48)
@@ -170,7 +164,6 @@ export default function CinematicIntro({ onRevealStart, onComplete }) {
           2.95
         )
         .set(act1, { autoAlpha: 0 }, 3.8)
-        .to(regs, { color: 'rgba(245, 239, 230, 0.45)', duration: 0.4 }, 3.15)
 
       // =====================================================================
       // ACT II (3.15s -> 6.8s): Terracotta Modernist Poster + Kinetic Outlines
@@ -263,12 +256,6 @@ export default function CinematicIntro({ onRevealStart, onComplete }) {
       {/* Left & Right Studio Doors (part cleanly at the end) */}
       <div className="cine-door cine-door--left" aria-hidden="true" />
       <div className="cine-door cine-door--right" aria-hidden="true" />
-
-      {/* Print Registration Marks (+) */}
-      <span className="cine-reg cine-reg--tl" aria-hidden="true">+</span>
-      <span className="cine-reg cine-reg--tr" aria-hidden="true">+</span>
-      <span className="cine-reg cine-reg--bl" aria-hidden="true">+</span>
-      <span className="cine-reg cine-reg--br" aria-hidden="true">+</span>
 
       {/* ACT IV: Asymmetric Architectural Welcome Board */}
       <section className="cine-act cine-act--4" aria-label="Welcome Board">
