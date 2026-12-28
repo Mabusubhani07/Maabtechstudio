@@ -2,16 +2,13 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { useReducedMotion } from '../hooks/useReducedMotion'
 
-const BRAND_LETTERS = ['M', 'A', 'A', 'B']
-
 /**
- * Unskippable 4-Act Tactile Editorial Cinema Intro (~13.8s) for Maab Tech Studio.
+ * Unskippable 3-Act Tactile Editorial Cinema Intro (~10.4s) for Maab Tech Studio.
  * Zero AI sci-fi clichés, zero glassmorphism, zero sample previews, zero skip/progress clutter.
  *
- *  - Act I   (0.0s -> 3.3s): Warm Khadi Paper & Drafting Grid ("NOT A TEMPLATE. NOT A COPY.")
- *  - Act II  (3.3s -> 6.7s): Terracotta Modernist Poster & Giant Kinetic Outlines ("DESIGNED TO BE FELT.")
- *  - Act III (6.7s -> 10.1s): Matte Espresso Darkroom & Monolith Signature ("MAAB Tech Studio")
- *  - Act IV  (10.1s -> 13.8s): Physical Ivory Gallery Welcome Board -> Left & Right Studio Doors Open
+ *  - Act I  (0.0s -> 3.3s): Warm Khadi Paper & Drafting Grid ("NOT A TEMPLATE. NOT A COPY.")
+ *  - Act II (3.3s -> 6.8s): Terracotta Modernist Poster & Giant Kinetic Outlines ("DESIGNED TO BE FELT.")
+ *  - Act III (6.5s -> 10.4s): Physical Ivory Gallery Welcome Board -> Left & Right Studio Doors Open
  */
 export default function CinematicIntro({ onRevealStart, onComplete }) {
   const prefersReducedMotion = useReducedMotion()
@@ -98,16 +95,7 @@ export default function CinematicIntro({ onRevealStart, onComplete }) {
       const a2Words = act2.querySelectorAll('.cine-a2__word')
       const a2Underline = act2.querySelector('.cine-a2__underline')
 
-      // Act III refs
-      const act3 = root.querySelector('.cine-act--3')
-      const monolith = act3.querySelector('.cine-a3__monolith')
-      const emblem = act3.querySelector('.cine-a3__emblem')
-      const chars = act3.querySelectorAll('.cine-a3__char')
-      const sub = act3.querySelector('.cine-a3__sub')
-      const a3Line = act3.querySelector('.cine-a3__line')
-      const a3Meta = act3.querySelector('.cine-a3__meta')
-
-      // Act IV (Asymmetric Architectural Welcome Board) refs
+      // Welcome Board (Asymmetric Architectural Board) refs
       const act4 = root.querySelector('.cine-act--4')
       const board = act4.querySelector('.cine-board')
       const stampSvg = act4.querySelector('.cine-board__stamp-svg')
@@ -126,14 +114,6 @@ export default function CinematicIntro({ onRevealStart, onComplete }) {
       gsap.set(a2Kicker, { y: 16, opacity: 0 })
       gsap.set(a2Words, { yPercent: 115 })
       gsap.set(a2Underline, { scaleX: 0 })
-
-      gsap.set(act3, { autoAlpha: 1 })
-      gsap.set(monolith, { scale: 1.22, opacity: 0 })
-      gsap.set(emblem, { scale: 0.72, opacity: 0 })
-      gsap.set(chars, { yPercent: 118 })
-      gsap.set(sub, { yPercent: 115 })
-      gsap.set(a3Line, { scaleX: 0 })
-      gsap.set(a3Meta, { y: 14, opacity: 0 })
 
       gsap.set(act4, { autoAlpha: 0 })
       gsap.set(board, { y: 46, scale: 0.94, opacity: 0 })
@@ -189,7 +169,7 @@ export default function CinematicIntro({ onRevealStart, onComplete }) {
         .to(a2Kicker, { y: 0, opacity: 1, duration: 0.55, ease: 'power3.out' }, 3.35)
         .to(a2Words, { yPercent: 0, duration: 0.85, stagger: 0.14, ease: 'power4.out' }, 3.48)
         .to(a2Underline, { scaleX: 1, duration: 0.72, ease: 'power3.out' }, 4.05)
-        // Hold comfortably, then dramatic upward curtain wipe revealing Act III Darkroom
+        // Hold comfortably, then dramatic upward curtain wipe revealing the Welcome Board
         .to(
           act2,
           {
@@ -202,44 +182,22 @@ export default function CinematicIntro({ onRevealStart, onComplete }) {
         .set(act2, { autoAlpha: 0 }, 7.22)
 
       // =====================================================================
-      // ACT III (6.55s -> 10.15s): Matte Espresso Darkroom — MAAB Tech Studio
+      // WELCOME BOARD (6.55s -> 10.4s): Asymmetric Architectural Welcome Board
       // =====================================================================
-      tl.to(monolith, { scale: 1, opacity: 1, duration: 1.35, ease: 'power3.out' }, 6.65)
-        .to(emblem, { scale: 1, opacity: 1, duration: 0.72, ease: 'back.out(1.4)' }, 6.8)
-        .to(chars, { yPercent: 0, duration: 0.88, stagger: 0.08, ease: 'power4.out' }, 7.0)
-        .to(sub, { yPercent: 0, duration: 0.72, ease: 'power3.out' }, 7.45)
-        .to(a3Line, { scaleX: 1, duration: 0.68, ease: 'power3.out' }, 7.72)
-        .to(a3Meta, { y: 0, opacity: 1, duration: 0.62, ease: 'power3.out' }, 7.9)
-        // Hold comfortably, then dissolve smoothly into Act IV Welcome Board
-        .to(
-          act3,
-          {
-            opacity: 0,
-            y: -26,
-            duration: 0.58,
-            ease: 'power3.in',
-          },
-          9.75
-        )
-        .set(act3, { autoAlpha: 0 }, 10.35)
-
-      // =====================================================================
-      // ACT IV (10.15s -> 13.85s): Asymmetric Architectural Welcome Board
-      // =====================================================================
-      tl.set(act4, { autoAlpha: 1 }, 10.15)
-        .to(board, { y: 0, scale: 1, opacity: 1, duration: 0.88, ease: 'power4.out' }, 10.22)
-        .to(welcomeWord, { yPercent: 0, duration: 0.82, ease: 'power4.out' }, 10.48)
-        .to(welcomeTo, { yPercent: 0, duration: 0.72, ease: 'power4.out' }, 10.62)
+      tl.set(act4, { autoAlpha: 1 }, 6.35)
+        .to(board, { y: 0, scale: 1, opacity: 1, duration: 0.88, ease: 'power4.out' }, 6.62)
+        .to(welcomeWord, { yPercent: 0, duration: 0.82, ease: 'power4.out' }, 6.88)
+        .to(welcomeTo, { yPercent: 0, duration: 0.72, ease: 'power4.out' }, 7.02)
         .to(
           ribbon,
           { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.78, ease: 'power4.inOut' },
-          10.82
+          7.22
         )
-        .to(boardMeta, { y: 0, opacity: 1, duration: 0.65, stagger: 0.12, ease: 'power3.out' }, 11.1)
+        .to(boardMeta, { y: 0, opacity: 1, duration: 0.65, stagger: 0.12, ease: 'power3.out' }, 7.5)
         // Generous reading hold on the Welcome Board, then open the studio doors
         .add(() => {
           triggerExit()
-        }, 13.9)
+        }, 10.35)
     }, root)
 
     return () => ctx.revert()
@@ -311,30 +269,6 @@ export default function CinematicIntro({ onRevealStart, onComplete }) {
               </p>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* ACT III: Matte Espresso Darkroom + Architectural Monolith Signature */}
-      <section className="cine-act cine-act--3" aria-label="Maab Tech Studio Identity">
-        <div className="cine-a3__monolith" aria-hidden="true">M</div>
-        <div className="cine-a3__content">
-          <div className="cine-a3__emblem" aria-hidden="true">
-            <span>M</span>
-          </div>
-          <div className="cine-mask">
-            <h1 className="cine-a3__brand" aria-label="Maab Tech Studio">
-              {BRAND_LETTERS.map((letter, idx) => (
-                <span key={`${letter}-${idx}`} className="cine-a3__char" aria-hidden="true">
-                  {letter}
-                </span>
-              ))}
-            </h1>
-          </div>
-          <div className="cine-mask">
-            <p className="cine-a3__sub">Tech Studio</p>
-          </div>
-          <div className="cine-a3__line" aria-hidden="true" />
-          <span className="cine-a3__meta">Software · Interactive Web · Creative Direction</span>
         </div>
       </section>
 
